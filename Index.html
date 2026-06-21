@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OddJobs - Municipal Micro-Task Marketplace</title>
+    
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for modern icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            950: '#0f172a',
+                        },
+                        success: {
+                            500: '#10b981',
+                            600: '#059669',
+                        },
+                        accent: {
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/css">
+        .glass {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-light {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .glow-border:hover {
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+        /* Custom Laser Scan Line animation */
+        @keyframes scan {
+            0% { top: 0%; opacity: 1; }
+            50% { top: 100%; opacity: 1; }
+            100% { top: 0%; opacity: 0.3; }
+        }
+        .laser-line {
+            animation: scan 2s linear infinite;
+        }
+        /* Hide scrollbars for sliders */
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #6366f1;
+            cursor: pointer;
+            transition: background .15s ease-in-out;
+            box-shadow: 0 0 8px rgba(99, 102, 241, 0.5);
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            background: #4f46e5;
+        }
+    </style>
+</head>
+<body class="bg-brand-950 text-slate-100 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- BACKGROUND GRADIENT BLOB DECORATIONS -->
+    <div class="fixed top-0 left-1/4 w-[400px] h-[400px] bg-brand-500/10 rounded-full blur-[100px] pointer-events-none -z-10 animate-pulse-slow"></div>
+    <div class="fixed bottom-10 right-1/4 w-[500px] h-[500px] bg-emerald-500/5 rounded-full blur-[120px] pointer-events-none -z-10 animate-pulse-slow"></div>
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-50 glass">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <span class="text-3xl">🏗️</span>
+                <span class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-brand-500 bg-clip-text text-transparent">
+                    OddJobs
+                </span>
+                <span class="hidden sm:inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-500/20 text-brand-100 border border-brand-500/30">
+                    SmartCity Matching
+                </span>
+            </a>
+
+            <!-- Nav Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                <a href="#problem-solution" class="hover:text-white transition-colors duration-200">The Mission</a>
+                <a href="#tech-showcase" class="hover:text-white transition-colors duration-200 flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span> Hackathon Edge
+                </a>
+                <a href="#calculator" class="hover:text-white transition-colors duration-200">Savings Calculator</a>
+                <a href="#task-board" class="hover:text-white transition-colors duration-200">Task Board</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center space-x-4">
+                <button onclick="scrollToSection('auth-section')" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-700 hover:to-brand-600 text-white shadow-lg shadow-brand-500/20 hover:shadow-brand-500/30 transition-all duration-200">
+                    Sign In / Join
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12 space-y-32">
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="relative py-8 md:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-brand-500/10 text-brand-100 border border-brand-500/20 text-xs font-semibold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                        <span>Now Launching in Springfield Municipal Area</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight bg-gradient-to-r from-white via-slate-100 to-brand-500 bg-clip-text text-transparent">
+                        Empower Locals.<br class="hidden sm:inline" />
+                        Fix Your City.<br class="hidden sm:inline" />
+                        <span class="text-emerald-400">Earn Cash Fast.</span>
+                    </h1>
+
+                    <p class="text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0">
+                        The municipal micro-matching portal. We bridge the gap between backlogged city public works departments and skilled local residents. Get pothole clearing, storm drain maintenance, and branch trimming resolved in hours—not weeks.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <button onclick="openRegistrationWithRole('provider')" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold bg-emerald-500 hover:bg-emerald-600 text-brand-950 transition-all duration-200 shadow-xl shadow-emerald-500/10 flex items-center justify-center gap-2">
+                            <i class="fas fa-truck-pickup"></i> Earn as a Provider
+                        </button>
+                        <button onclick="openRegistrationWithRole('city')" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold bg-brand-500/20 hover:bg-brand-500/30 text-white border border-brand-500/40 transition-all duration-200 flex items-center justify-center gap-2">
+                            <i class="fas fa-city"></i> Join as City Official
+                        </button>
+                    </div>
+
+                    <!-- Trust Stats -->
+                    <div class="grid grid-cols-3 gap-6 pt-8 border-t border-slate-800 max-w-lg mx-auto lg:mx-0 text-left">
+                        <div>
+                            <div class="text-3xl font-extrabold text-white">$145K+</div>
+                            <div class="text-xs text-slate-400">Paid to Locals</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-extrabold text-white">2.4 hrs</div>
+                            <div class="text-xs text-slate-400">Avg Job Completion</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-extrabold text-white">100%</div>
+                            <div class="text-xs text-slate-400">Verified Proof-of-Work</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual: Dashboard Preview Card -->
+                <div class="lg:col-span-5 relative animate-float">
+                    <div class="absolute inset-0 bg-brand-500/20 rounded-3xl blur-2xl -z-10"></div>
+                    <div class="glass p-6 rounded-3xl border border-slate-700/80 shadow-2xl relative overflow-hidden">
+                        
+                        <!-- Header with dynamic task indicator -->
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="text-sm font-semibold tracking-wider text-slate-400 uppercase">Live Task Feed</span>
+                            <span class="px-2.5 py-1 text-xs rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-semibold animate-pulse">
+                                ● Matching Active
+                            </span>
+                        </div>
+
+                        <!-- Main Feed Demo Card -->
+                        <div class="space-y-4">
+                            <!-- Card 1 -->
+                            <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition duration-150">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-white text-sm">Clear blocked storm drain</h4>
+                                    <span class="text-emerald-400 font-extrabold text-sm">$85.00</span>
+                                </div>
+                                <p class="text-xs text-slate-400 mb-3"><i class="fas fa-map-marker-alt text-brand-500 mr-1"></i> 5th and Main St. (Southeast Corner)</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="px-2 py-0.5 rounded text-[10px] bg-amber-500/20 text-amber-400 border border-amber-500/20">Urgent - Clear before storm</span>
+                                    <span class="text-[10px] text-slate-500 font-semibold"><i class="far fa-clock mr-1"></i> Posted 12m ago</span>
+                                </div>
+                            </div>
+
+                            <!-- Card 2 -->
+                            <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition duration-150">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-white text-sm">Fill pothole near library driveway</h4>
+                                    <span class="text-emerald-400 font-extrabold text-sm">$120.00</span>
+                                </div>
+                                <p class="text-xs text-slate-400 mb-3"><i class="fas fa-map-marker-alt text-brand-500 mr-1"></i> 102 Library Ave.</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="px-2 py-0.5 rounded text-[10px] bg-brand-500/20 text-brand-300 border border-brand-500/20">Standard - Gravel/Cold Patch</span>
+                                    <span class="text-[10px] text-slate-500 font-semibold"><i class="far fa-clock mr-1"></i> Posted 1h ago</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Decorative map background visualization -->
+                        <div class="mt-6 pt-4 border-t border-slate-800 flex justify-between items-center text-xs text-slate-400">
+                            <span>Interactive Map Mode Available</span>
+                            <span class="text-brand-400 hover:underline cursor-pointer" onclick="scrollToSection('task-board')">View Board <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PROBLEM & SOLUTION SECTION -->
+        <section id="problem-solution" class="space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-xs font-bold tracking-widest text-brand-500 uppercase">The Local Dilemma</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">How Cities Waste Budgets, and How Residents Fill Them</p>
+                <p class="text-slate-400">Traditional municipal maintenance is broken. We rebuilt the model from the ground up for mutual local benefit.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Problem Card -->
+                <div class="p-8 rounded-3xl bg-slate-900/40 border border-red-500/10 hover:border-red-500/20 transition-all duration-300 relative group overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-red-500/5 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-red-500/10 text-red-400 flex items-center justify-center text-xl mb-6">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">The Problem: Slow, Overpriced Contractors</h3>
+                    <ul class="space-y-3.5 text-slate-400 text-sm">
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-2.5 font-bold">✕</span>
+                            <span>Cities pay corporate contractors thousands of dollars for basic roadside tasks.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-2.5 font-bold">✕</span>
+                            <span>A single tree limb blocking a sign takes up to 3 weeks of bureaucratic scheduling.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-2.5 font-bold">✕</span>
+                            <span>Locals with idle pickup trucks, machinery, and time watch taxes rise with no side income source.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Solution Card -->
+                <div class="p-8 rounded-3xl bg-slate-900/40 border border-emerald-500/10 hover:border-emerald-500/20 transition-all duration-300 relative group overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl mb-6">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">The Solution: OddJobs Matching Engine</h3>
+                    <ul class="space-y-3.5 text-slate-400 text-sm">
+                        <li class="flex items-start">
+                            <span class="text-emerald-400 mr-2.5 font-bold">✓</span>
+                            <span>City posts verified micro-tasks directly with fixed rewards.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-emerald-400 mr-2.5 font-bold">✓</span>
+                            <span>Retired locals and freelancers claim the task, upload photo evidence, and finish it today.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-emerald-400 mr-2.5 font-bold">✓</span>
+                            <span>Direct bank deposit payouts processed automatically within 24 hours of approval.</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- HACKATHON EDGE: TECHNICAL SHOWCASE -->
+        <section id="tech-showcase" class="space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-500/20 text-brand-200 border border-brand-500/30 text-xs font-semibold uppercase tracking-wider">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Security & Trust Infrastructure</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">The OddJobs "Hackathon Edge"</h2>
+                <p class="text-slate-400">We solve municipal security with simple, modern safeguards. Prove identity instantly via decentralized KYC and lock in real-time completion proofs with Cryptographic Photo Hashing.</p>
+            </div>
+
+            <!-- Visual Simulator Showcase Split -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- KYC Simulator Widget -->
+                <div class="glass p-8 rounded-3xl border border-slate-800 shadow-2xl relative overflow-hidden flex flex-col justify-between min-h-[450px]">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-xl">🪪</span>
+                                <h3 class="text-lg font-bold text-white">Instant KYC Verification</h3>
+                            </div>
+                            <span class="px-2 py-0.5 rounded text-[10px] bg-brand-500/20 text-brand-300 font-semibold border border-brand-500/20">Demo Widget</span>
+                        </div>
+                        <p class="text-sm text-slate-400 mb-6">
+                            For security, all city contractors must submit a simple driver's license check. Our simulator handles AI facial checking and text extraction. Click below to run the mock verification flow.
+                        </p>
+
+                        <!-- KYC Visual Box -->
+                        <div id="kyc-visual-box" class="relative rounded-2xl bg-slate-950 p-6 border border-slate-800/80 flex flex-col items-center justify-center h-48 transition-all duration-300">
+                            
+                            <!-- Initial State -->
+                            <div id="kyc-state-initial" class="text-center space-y-3">
+                                <i class="fas fa-id-card text-4xl text-slate-600 animate-pulse"></i>
+                                <p class="text-xs text-slate-500">Ready for Document Match scan</p>
+                            </div>
+
+                            <!-- Scanning State -->
+                            <div id="kyc-state-scanning" class="hidden text-center space-y-4 w-full">
+                                <div class="relative w-32 h-20 mx-auto bg-slate-900 border border-brand-500/50 rounded overflow-hidden">
+                                    <!-- Scanning laser bar -->
+                                    <div class="absolute left-0 w-full h-0.5 bg-brand-500 shadow-lg shadow-brand-500/80 laser-line"></div>
+                                    <i class="fas fa-portrait text-3xl text-slate-600 mt-4 block"></i>
+                                </div>
+                                <p class="text-xs text-brand-400 font-semibold animate-pulse" id="kyc-status-text">Uploading documents...</p>
+                            </div>
+
+                            <!-- Success State -->
+                            <div id="kyc-state-success" class="hidden text-center space-y-3">
+                                <div class="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center text-xl mx-auto">
+                                    <i class="fas fa-check-double"></i>
+                                </div>
+                                <div class="text-sm font-bold text-white">KYC Verification Approved</div>
+                                <div class="text-[10px] font-mono text-slate-500">ID-HASH: 9A3E4... | OCR Score: 98.7%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex items-center justify-between">
+                        <span class="text-xs text-slate-500">Fast, secure onboarding</span>
+                        <button onclick="runKycSimulation()" id="kyc-btn" class="px-5 py-2 rounded-xl text-xs font-bold bg-brand-500 hover:bg-brand-600 text-white transition duration-200">
+                            Start KYC Scanner
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cryptographic Photo-Hashing Simulator Widget -->
+                <div class="glass p-8 rounded-3xl border border-slate-800 shadow-2xl relative overflow-hidden flex flex-col justify-between min-h-[450px]">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-xl">📷</span>
+                                <h3 class="text-lg font-bold text-white">Photo-Hashing Proof System</h3>
+                            </div>
+                            <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-300 font-semibold border border-emerald-500/20">Active Hashing</span>
+                        </div>
+                        <p class="text-sm text-slate-400 mb-6">
+                            How do we verify a pothole was fixed *today* and not recycled from Google? We run image data through a SHA-256 metadata hasher. Upload any test photo below to lock in time and location.
+                        </p>
+
+                        <!-- Hasher Interactive box -->
+                        <div class="relative rounded-2xl bg-slate-950 p-6 border border-slate-800/80 flex flex-col items-center justify-center min-h-[192px]">
+                            
+                            <input type="file" id="hasher-file-input" class="hidden" accept="image/*" onchange="processFileHash(event)" />
+                            
+                            <!-- Dropzone / Drag State -->
+                            <div id="hash-state-idle" onclick="triggerHashUpload()" class="text-center space-y-3 cursor-pointer hover:bg-slate-900/50 p-4 rounded-xl border border-dashed border-slate-800 transition duration-150 w-full h-full flex flex-col justify-center items-center">
+                                <i class="fas fa-cloud-upload-alt text-4xl text-brand-500"></i>
+                                <div class="text-xs text-slate-400 font-semibold">Click to select/simulate task photo</div>
+                                <p class="text-[10px] text-slate-600">Simulates real-time EXIF parsing & SHA-256 generation</p>
+                            </div>
+
+                            <!-- Success State -->
+                            <div id="hash-state-complete" class="hidden space-y-3 w-full text-left">
+                                <div class="flex items-center space-x-3 pb-3 border-b border-slate-900">
+                                    <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-sm">
+                                        <i class="fas fa-lock"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs font-bold text-white">Cryptographic Certificate Generated</div>
+                                        <div class="text-[10px] text-slate-500">Metadata sealed at network block time</div>
+                                    </div>
+                                </div>
+                                <div class="space-y-1.5 font-mono text-[10px] text-slate-400 bg-slate-900/80 p-3 rounded-lg border border-slate-800">
+                                    <div class="overflow-x-auto whitespace-nowrap"><span class="text-emerald-400">SHA256:</span> <span id="out-hash">e3b0c44298fc1c149afbf4c8996fb92427...</span></div>
+                                    <div><span class="text-indigo-400">Timestamp:</span> <span id="out-time">2026-06-21T13:42:03+05:30</span></div>
+                                    <div><span class="text-indigo-400">GPS:</span> <span id="out-gps">39.7817° N, 89.6501° W (Springfield)</span></div>
+                                    <div><span class="text-indigo-400">Sealed Status:</span> <span class="text-emerald-400">SUCCESS - Unique Signature Verified</span></div>
+                                </div>
+                                <button onclick="resetHasher()" class="text-[10px] text-brand-400 hover:underline"><i class="fas fa-redo-alt mr-1"></i> Seal another photo</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex items-center justify-between">
+                        <span class="text-xs text-slate-500">Sealed at upload - tamper proof</span>
+                        <span class="text-xs text-slate-400 cursor-pointer" onclick="triggerHashUpload()"><i class="fas fa-file-image mr-1"></i> Upload Image</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- INTERACTIVE CALCULATOR SECTION -->
+        <section id="calculator" class="glass rounded-3xl border border-slate-800 shadow-2xl overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                
+                <!-- Left Side: Sliders & Form -->
+                <div class="lg:col-span-7 p-8 md:p-12 space-y-8">
+                    <div class="space-y-2">
+                        <h2 class="text-xs font-bold tracking-widest text-brand-500 uppercase">Interactive Calculator</h2>
+                        <h3 class="text-3xl font-extrabold text-white">See the Impact Instantly</h3>
+                        <p class="text-sm text-slate-400">Adjust the metrics below to estimate either your monthly side income as a local provider, or your city's total budget savings.</p>
+                    </div>
+
+                    <!-- Tabs Switcher -->
+                    <div class="flex p-1 rounded-xl bg-slate-950 border border-slate-800">
+                        <button onclick="switchCalcTab('provider')" id="tab-btn-provider" class="w-1/2 py-2.5 rounded-lg text-xs font-bold text-white bg-brand-500 shadow transition-all duration-200">
+                            Local Provider Income
+                        </button>
+                        <button onclick="switchCalcTab('city')" id="tab-btn-city" class="w-1/2 py-2.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all duration-200">
+                            City Council Tax Savings
+                        </button>
+                    </div>
+
+                    <!-- PROVIDER CALC FORMS -->
+                    <div id="calc-provider-fields" class="space-y-6">
+                        <!-- Slider 1 -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-bold">
+                                <span class="text-slate-300">Target Hours Per Week</span>
+                                <span class="text-brand-400 text-sm" id="provider-val-hours">15 hours</span>
+                            </div>
+                            <input type="range" id="provider-slider-hours" min="1" max="40" value="15" oninput="calculateProvider()" class="w-full h-2 bg-slate-950 rounded-lg appearance-none cursor-pointer border border-slate-800" />
+                            <div class="flex justify-between text-[10px] text-slate-500">
+                                <span>1 hour</span>
+                                <span>40 hours</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 2 -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-bold">
+                                <span class="text-slate-300">Average Pay Per Task</span>
+                                <span class="text-brand-400 text-sm" id="provider-val-pay">$75</span>
+                            </div>
+                            <input type="range" id="provider-slider-pay" min="20" max="200" step="5" value="75" oninput="calculateProvider()" class="w-full h-2 bg-slate-950 rounded-lg appearance-none cursor-pointer border border-slate-800" />
+                            <div class="flex justify-between text-[10px] text-slate-500">
+                                <span>$20</span>
+                                <span>$200</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CITY CALC FORMS -->
+                    <div id="calc-city-fields" class="space-y-6 hidden">
+                        <!-- Slider 1 -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-bold">
+                                <span class="text-slate-300">Average Contractor Dispatch Fee (Traditional)</span>
+                                <span class="text-brand-400 text-sm" id="city-val-contractor">$650</span>
+                            </div>
+                            <input type="range" id="city-slider-contractor" min="200" max="1500" step="25" value="650" oninput="calculateCity()" class="w-full h-2 bg-slate-950 rounded-lg appearance-none cursor-pointer border border-slate-800" />
+                            <div class="flex justify-between text-[10px] text-slate-500">
+                                <span>$200</span>
+                                <span>$1,500</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 2 -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-bold">
+                                <span class="text-slate-300">Average OddJobs Job Reward</span>
+                                <span class="text-brand-400 text-sm" id="city-val-oddjobs">$90</span>
+                            </div>
+                            <input type="range" id="city-slider-oddjobs" min="40" max="250" step="5" value="90" oninput="calculateCity()" class="w-full h-2 bg-slate-950 rounded-lg appearance-none cursor-pointer border border-slate-800" />
+                            <div class="flex justify-between text-[10px] text-slate-500">
+                                <span>$40</span>
+                                <span>$250</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 3 -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-bold">
+                                <span class="text-slate-300">Micro-Tasks Resolved Per Month</span>
+                                <span class="text-brand-400 text-sm" id="city-val-tasks">80 jobs</span>
+                            </div>
+                            <input type="range" id="city-slider-tasks" min="10" max="500" step="10" value="80" oninput="calculateCity()" class="w-full h-2 bg-slate-950 rounded-lg appearance-none cursor-pointer border border-slate-800" />
+                            <div class="flex justify-between text-[10px] text-slate-500">
+                                <span>10 jobs</span>
+                                <span>500 jobs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Display Calculations -->
+                <div class="lg:col-span-5 bg-slate-900/60 p-8 md:p-12 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col justify-between">
+                    <!-- Provider Output -->
+                    <div id="output-provider" class="space-y-6 flex-1 flex flex-col justify-center">
+                        <div class="space-y-1">
+                            <div class="text-xs font-bold text-slate-400 uppercase tracking-widest">Estimated Earnings</div>
+                            <div class="text-5xl font-extrabold text-emerald-400 tracking-tight" id="provider-total-monthly">$1,500</div>
+                            <div class="text-xs text-slate-500">per month (based on ~2 tasks per week)</div>
+                        </div>
+
+                        <div class="pt-6 border-t border-slate-800 space-y-4">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-slate-400">Weekly Earnings</span>
+                                <span class="text-white font-bold" id="provider-total-weekly">$375</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                                <span class="text-slate-400">Annual Earnings</span>
+                                <span class="text-white font-bold" id="provider-total-annual">$19,500</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- City Output -->
+                    <div id="output-city" class="space-y-6 flex-1 flex flex-col justify-center hidden">
+                        <div class="space-y-1">
+                            <div class="text-xs font-bold text-slate-400 uppercase tracking-widest">Estimated Budget Savings</div>
+                            <div class="text-5xl font-extrabold text-indigo-400 tracking-tight" id="city-total-monthly">$44,800</div>
+                            <div class="text-xs text-slate-500">per month (saved on contractors)</div>
+                        </div>
+
+                        <div class="pt-6 border-t border-slate-800 space-y-4">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-slate-400">Annual Public Tax Savings</span>
+                                <span class="text-white font-bold" id="city-total-annual">$537,600</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                                <span class="text-slate-400">Dispatch Speedup</span>
+                                <span class="text-emerald-400 font-bold">~98% Faster Resolution</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-6 border-t border-slate-800">
+                        <button onclick="scrollToSection('auth-section')" class="w-full py-3 rounded-xl text-xs font-bold bg-white text-slate-900 hover:bg-slate-100 transition duration-150">
+                            Apply and Get Registered Today
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- INTERACTIVE TASK BOARD -->
+        <section id="task-board" class="space-y-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div class="space-y-2">
+                    <h2 class="text-xs font-bold tracking-widest text-brand-500 uppercase">Available Opportunities</h2>
+                    <h3 class="text-3xl font-extrabold text-white">Live Municipal Marketplace</h3>
+                    <p class="text-slate-400 max-w-xl text-sm">Simulate selecting a micro-task, proposing a bid, and executing a mock image verify.</p>
+                </div>
+                <div class="flex items-center space-x-2 text-xs bg-slate-900 border border-slate-800 p-2 rounded-xl">
+                    <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping"></span>
+                    <span class="text-slate-300 font-medium">3 active jobs posting locally</span>
+                </div>
+            </div>
+
+            <!-- Task Grid List -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Task 1 -->
+                <div class="p-6 rounded-3xl bg-slate-900/50 border border-slate-800/80 hover:border-slate-700/80 transition-all duration-300 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="px-2.5 py-1 text-[10px] rounded-full bg-red-500/20 text-red-400 border border-red-500/20 font-bold uppercase">Urgent</span>
+                            <span class="text-emerald-400 font-extrabold text-lg">$65.00</span>
+                        </div>
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-white text-base">Clear storm drain at 5th & Main</h4>
+                            <p class="text-xs text-slate-400">Leaves, gravel, and trash blocking sewer intake. Requires immediate clearance prior to forecast storm.</p>
+                        </div>
+                        <div class="text-xs text-slate-500 font-medium">
+                            <i class="fas fa-map-marker-alt text-brand-500 mr-1.5"></i> Southeast Corner intersection
+                        </div>
+                    </div>
+                    <button onclick="simulateTaskBidding('Clear storm drain at 5th & Main', 65)" class="w-full py-2.5 rounded-xl text-xs font-bold bg-brand-500/10 hover:bg-brand-500 hover:text-white text-brand-300 border border-brand-500/20 hover:border-transparent transition-all duration-200">
+                        Claim Task & Submit Proof
+                    </button>
+                </div>
+
+                <!-- Task 2 -->
+                <div class="p-6 rounded-3xl bg-slate-900/50 border border-slate-800/80 hover:border-slate-700/80 transition-all duration-300 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="px-2.5 py-1 text-[10px] rounded-full bg-yellow-500/20 text-yellow-400 border border-yellow-500/20 font-bold uppercase">Medium Priority</span>
+                            <span class="text-emerald-400 font-extrabold text-lg">$140.00</span>
+                        </div>
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-white text-base">Trim hanging oak branches</h4>
+                            <p class="text-xs text-slate-400">Oak limbs hanging below 7ft clearance limit, blocking traffic sign visibility. Bring chainsaws and pruning tools.</p>
+                        </div>
+                        <div class="text-xs text-slate-500 font-medium">
+                            <i class="fas fa-map-marker-alt text-brand-500 mr-1.5"></i> 1404 Oakwood Circle St.
+                        </div>
+                    </div>
+                    <button onclick="simulateTaskBidding('Trim hanging oak branches', 140)" class="w-full py-2.5 rounded-xl text-xs font-bold bg-brand-500/10 hover:bg-brand-500 hover:text-white text-brand-300 border border-brand-500/20 hover:border-transparent transition-all duration-200">
+                        Claim Task & Submit Proof
+                    </button>
+                </div>
+
+                <!-- Task 3 -->
+                <div class="p-6 rounded-3xl bg-slate-900/50 border border-slate-800/80 hover:border-slate-700/80 transition-all duration-300 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="px-2.5 py-1 text-[10px] rounded-full bg-brand-500/20 text-brand-300 border border-brand-500/20 font-bold uppercase">Standard</span>
+                            <span class="text-emerald-400 font-extrabold text-lg">$95.00</span>
+                        </div>
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-white text-base">Pothole cold patch repair</h4>
+                            <p class="text-xs text-slate-400">Pothole measuring 2ft wide near library driveway. Requires brush clearing, gravel packing, and cold-patch asphalt tamping.</p>
+                        </div>
+                        <div class="text-xs text-slate-500 font-medium">
+                            <i class="fas fa-map-marker-alt text-brand-500 mr-1.5"></i> 102 Library Lane Driveway
+                        </div>
+                    </div>
+                    <button onclick="simulateTaskBidding('Pothole cold patch repair', 95)" class="w-full py-2.5 rounded-xl text-xs font-bold bg-brand-500/10 hover:bg-brand-500 hover:text-white text-brand-300 border border-brand-500/20 hover:border-transparent transition-all duration-200">
+                        Claim Task & Submit Proof
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PORTAL AUTH SECTION (LOGIN / REGISTER) -->
+        <section id="auth-section" class="py-12 relative">
+            <div class="absolute inset-0 w-full h-full bg-brand-500/5 rounded-3xl blur-[80px] pointer-events-none -z-10"></div>
+            
+            <div class="max-w-xl mx-auto glass p-8 md:p-12 rounded-3xl border border-slate-800 shadow-2xl relative">
+                
+                <div class="text-center space-y-3 mb-8">
+                    <span class="text-4xl text-brand-500">🏗️</span>
+                    <h2 class="text-2xl font-extrabold text-white" id="auth-title">Welcome to the OddJobs Portal</h2>
+                    <p class="text-sm text-slate-400" id="auth-subtitle">Log in to post tasks, bid, or upload your verification reports.</p>
+                </div>
+
+                <!-- Tab Switching Auth (Login / Register) -->
+                <div class="flex p-1 rounded-xl bg-slate-950 border border-slate-800 mb-6">
+                    <button onclick="switchAuthTab('login')" id="auth-btn-login" class="w-1/2 py-2.5 rounded-lg text-xs font-bold text-white bg-brand-500 shadow transition-all duration-200">
+                        Log In
+                    </button>
+                    <button onclick="switchAuthTab('register')" id="auth-btn-register" class="w-1/2 py-2.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all duration-200">
+                        Register Account
+                    </button>
+                </div>
+
+                <!-- ROLE SELECTOR (ONLY SHOWN FOR REGISTRATION) -->
+                <div id="role-selector-container" class="hidden mb-6 space-y-2">
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Choose User Role</label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div onclick="selectRegisterRole('provider')" id="role-btn-provider" class="p-4 rounded-xl bg-slate-950 border border-brand-500 text-center cursor-pointer hover:bg-slate-900 transition-all duration-150">
+                            <i class="fas fa-truck-pickup text-xl text-emerald-400 mb-2"></i>
+                            <div class="text-xs font-bold text-white">Local Provider</div>
+                            <div class="text-[9px] text-slate-500 mt-1">Claim bids & earn payout</div>
+                        </div>
+                        <div onclick="selectRegisterRole('city')" id="role-btn-city" class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-center cursor-pointer hover:bg-slate-900 transition-all duration-150">
+                            <i class="fas fa-city text-xl text-brand-400 mb-2"></i>
+                            <div class="text-xs font-bold text-slate-300">City Official</div>
+                            <div class="text-[9px] text-slate-500 mt-1">Manage budget & list tasks</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AUTH FORMS -->
+                <!-- Login form -->
+                <form id="login-form" class="space-y-4" onsubmit="handleAuthSubmit(event, 'login')">
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Email Address</label>
+                        <div class="relative">
+                            <input type="email" id="login-email" required placeholder="john.doe@example.com" class="w-full px-4 py-3 bg-slate-950 rounded-xl border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-brand-500 text-sm pl-10" />
+                            <i class="fas fa-envelope absolute left-3.5 top-3.5 text-slate-600 text-sm"></i>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between items-center">
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Password</label>
+                            <a href="#" class="text-[10px] text-brand-400 hover:underline">Forgot password?</a>
+                        </div>
+                        <div class="relative">
+                            <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-3 bg-slate-950 rounded-xl border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-brand-500 text-sm pl-10" />
+                            <i class="fas fa-lock absolute left-3.5 top-3.5 text-slate-600 text-sm"></i>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-2 py-1">
+                        <input type="checkbox" id="login-remember" class="w-4 h-4 bg-slate-950 rounded border-slate-850 text-brand-500 focus:ring-brand-500/20" />
+                        <label for="login-remember" class="text-xs text-slate-400 cursor-pointer">Remember my device</label>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl font-bold bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-brand-600/10 transition-all duration-200 text-sm mt-4">
+                        Access Account Portal
+                    </button>
+                </form>
+
+                <!-- Register Form (Hidden initially) -->
+                <form id="register-form" class="space-y-4 hidden" onsubmit="handleAuthSubmit(event, 'register')">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1.5">
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Full Name</label>
+                            <input type="text" id="reg-fullname" required placeholder="Jane Doe" class="w-full px-4 py-3 bg-slate-950 rounded-xl border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-brand-500 text-sm" />
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Phone</label>
+                            <input type="tel" id="reg-phone" required placeholder="(555) 019-2834" class="w-full px-4 py-3 bg-slate-950 rounded-xl border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-brand-500 text-sm" />
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Email Address</label>
+                        <input type="email" id="reg-email" required placeholder="jane.doe@example.com" class="w-full px-4 py-3 bg-slate-950 rounded-xl border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-brand-500 text-sm" />
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Password</label>
+                        <input type="password" id="reg-password" required placeholder="Min. 8 characters" class="w-full px-4 py-3 bg-slate-950 rounded-xl border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-brand-500 text-sm" />
+                    </div>
+
+                    <div class="flex items-start space-x-2 py-1">
+                        <input type="checkbox" id="reg-terms" required class="w-4 h-4 bg-slate-950 rounded border-slate-850 text-brand-500 focus:ring-brand-500/20 mt-0.5" />
+                        <label for="reg-terms" class="text-xs text-slate-400 cursor-pointer">I consent to the municipal matching terms of service and verify my credentials are valid.</label>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl font-bold bg-emerald-500 hover:bg-emerald-600 text-brand-950 shadow-lg shadow-emerald-500/10 transition-all duration-200 text-sm mt-4">
+                        Submit Registration Details
+                    </button>
+                </form>
+
+                <!-- Mock Result Toast/Alert -->
+                <div id="auth-alert" class="hidden mt-6 p-4 rounded-xl text-center text-xs font-semibold"></div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PROOF-OF-WORK TASK SUBMISSION MODAL -->
+    <div id="proof-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm hidden p-4">
+        <div class="glass w-full max-w-lg rounded-3xl border border-slate-800 shadow-2xl p-6 md:p-8 space-y-6 relative">
+            <button onclick="closeProofModal()" class="absolute top-4 right-4 text-slate-500 hover:text-white text-lg">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="space-y-1">
+                <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider"><i class="fas fa-file-signature"></i> Seal Work & Request Payout</span>
+                <h3 class="text-xl font-extrabold text-white" id="modal-task-title">Claim Task</h3>
+                <p class="text-xs text-slate-400">Lock in your proof-of-work. Upload a photograph of the completed task to generate a unique cryptographic signature with EXIF date verification.</p>
+            </div>
+
+            <!-- Upload Box inside Modal -->
+            <div class="space-y-4">
+                <div class="relative rounded-2xl bg-slate-950 p-6 border border-slate-800/80 flex flex-col items-center justify-center min-h-[144px]">
+                    <input type="file" id="modal-file-input" class="hidden" accept="image/*" onchange="processModalFile(event)" />
+                    
+                    <!-- Pre-upload state -->
+                    <div id="modal-upload-idle" onclick="triggerModalUpload()" class="text-center space-y-2 cursor-pointer hover:bg-slate-900/50 p-4 rounded-xl border border-dashed border-slate-800 transition duration-150 w-full flex flex-col items-center">
+                        <i class="fas fa-camera text-3xl text-brand-500 animate-pulse"></i>
+                        <span class="text-xs text-slate-400 font-semibold">Click to upload photo evidence</span>
+                        <p class="text-[9px] text-slate-600">Extracts timestamp & generates SHA-256 instantly</p>
+                    </div>
+
+                    <!-- Post-upload stats state -->
+                    <div id="modal-upload-complete" class="hidden space-y-3 w-full text-left font-mono text-[10px] text-slate-400">
+                        <div class="flex items-center space-x-2 text-emerald-400 font-bold mb-1">
+                            <i class="fas fa-check-circle"></i> <span>IMAGE SEALED SUCCESSFULLY</span>
+                        </div>
+                        <div class="overflow-x-auto whitespace-nowrap"><span class="text-indigo-400">Hash SHA-256:</span> <span id="m-hash">c42b8e3a5...</span></div>
+                        <div><span class="text-indigo-400">GPS Coords:</span> <span id="m-gps">39.7817° N, 89.6501° W</span></div>
+                        <div><span class="text-indigo-400">Verified Date:</span> <span id="m-date">Today (Lock Secured)</span></div>
+                    </div>
+                </div>
+
+                <!-- Reward payout card -->
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex justify-between items-center">
+                    <div>
+                        <div class="text-xs text-slate-500">Your Estimated Payout</div>
+                        <div class="text-xs text-slate-400 font-semibold">Processed within 24 hours to bank</div>
+                    </div>
+                    <div class="text-emerald-400 font-extrabold text-xl" id="modal-task-reward">$0.00</div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <button onclick="submitModalWorkProof()" id="modal-submit-btn" disabled class="w-full py-3.5 rounded-xl font-bold bg-slate-800 text-slate-600 cursor-not-allowed transition-all duration-200 text-sm">
+                Upload Photo Evidence First
+            </button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-900 bg-slate-950/60 py-12 text-sm text-slate-500">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="space-y-4">
+                <span class="text-xl font-extrabold text-white">🏗️ OddJobs</span>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    OddJobs is a SmartCity matching utility framework connecting municipal entities directly with community freelance labor, cutting administration fees and speeding up city repairs.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-semibold text-slate-300 mb-3 uppercase tracking-wider text-xs">For Residents</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#" class="hover:text-white transition">KYC Onboarding Process</a></li>
+                    <li><a href="#" class="hover:text-white transition">Payout & Banking Settings</a></li>
+                    <li><a href="#" class="hover:text-white transition">Equipment Guidelines</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold text-slate-300 mb-3 uppercase tracking-wider text-xs">For Cities</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#" class="hover:text-white transition">Municipal Contracts</a></li>
+                    <li><a href="#" class="hover:text-white transition">Liabilities & Insurance</a></li>
+                    <li><a href="#" class="hover:text-white transition">API Portal Keys</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold text-slate-300 mb-3 uppercase tracking-wider text-xs">Hackathon Notes</h4>
+                <p class="text-xs leading-relaxed text-slate-600">
+                    Built for the Smart City Hackathon. Featuring client-side cryptographic photo verification and simulated AI identity scanning. No backend connections needed.
+                </p>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 mt-8 pt-8 border-t border-slate-900 text-center text-xs">
+            © 2026 OddJobs matching systems. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT CONTROLLERS -->
+    <script>
+        // Global State for UI
+        let activeCalcTab = 'provider';
+        let activeRegisterRole = 'provider';
+        let currentModalTask = { title: '', reward: 0 };
+
+        // Scroll utility
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 1. KYC SIMULATOR CONTROLLER
+        let kycSimulating = false;
+        function runKycSimulation() {
+            if (kycSimulating) return;
+            kycSimulating = true;
+
+            const btn = document.getElementById('kyc-btn');
+            const boxInitial = document.getElementById('kyc-state-initial');
+            const boxScanning = document.getElementById('kyc-state-scanning');
+            const boxSuccess = document.getElementById('kyc-state-success');
+            const statusText = document.getElementById('kyc-status-text');
+
+            btn.disabled = true;
+            btn.classList.add('bg-slate-800', 'text-slate-600', 'cursor-not-allowed');
+            btn.classList.remove('bg-brand-500', 'hover:bg-brand-600');
+
+            // Hide initial, show scanning
+            boxInitial.classList.add('hidden');
+            boxScanning.classList.remove('hidden');
+            boxSuccess.classList.add('hidden');
+
+            const stages = [
+                { text: "Reading Document OCR...", delay: 800 },
+                { text: "Verifying Face Geometry...", delay: 1600 },
+                { text: "Validating against Municipal Records...", delay: 2400 },
+                { text: "KYC Approved! Seal Created.", delay: 3000 }
+            ];
+
+            stages.forEach(stage => {
+                setTimeout(() => {
+                    if (stage.text.includes("Approved")) {
+                        boxScanning.classList.add('hidden');
+                        boxSuccess.classList.remove('hidden');
+                        btn.innerText = "Verification Complete";
+                    } else {
+                        statusText.innerText = stage.text;
+                    }
+                }, stage.delay);
+            });
+        }
+
+        // 2. PHOTO HASHING SIMULATOR CONTROLLER
+        function triggerHashUpload() {
+            document.getElementById('hasher-file-input').click();
+        }
+
+        function processFileHash(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Simulate file read and cryptographic signature generation
+            const idle = document.getElementById('hash-state-idle');
+            const complete = document.getElementById('hash-state-complete');
+            const outHash = document.getElementById('out-hash');
+            const outTime = document.getElementById('out-time');
+            const outGps = document.getElementById('out-gps');
+
+            // Simple fake hash function representing SHA-256
+            const hash = generateFakeSha256(file.name + file.size + Date.now());
+            
+            outHash.innerText = hash;
+            outTime.innerText = new Date().toISOString();
+            outGps.innerText = (39.7817 + (Math.random() - 0.5) * 0.02).toFixed(4) + "° N, " + (-89.6501 + (Math.random() - 0.5) * 0.02).toFixed(4) + "° W (Sealed Location)";
+
+            idle.classList.add('hidden');
+            complete.classList.remove('hidden');
+        }
+
+        function resetHasher() {
+            document.getElementById('hasher-file-input').value = '';
+            document.getElementById('hash-state-idle').classList.remove('hidden');
+            document.getElementById('hash-state-complete').classList.add('hidden');
+        }
+
+        function generateFakeSha256(seed) {
+            let hash = 0;
+            for (let i = 0; i < seed.length; i++) {
+                const char = seed.charCodeAt(i);
+                hash = (hash << 5) - hash + char;
+                hash = hash & hash;
+            }
+            let hex = Math.abs(hash).toString(16);
+            while (hex.length < 8) hex = '0' + hex;
+            // Pad out to make it look like a full SHA-256 signature
+            return (hex + "f7d54cb291e7be9401ab38d8212e3e5628b08fa11cdfe4b19c836dbf73a5a4").substring(0, 64);
+        }
+
+        // 3. SAVINGS & EARNINGS CALCULATOR CONTROLLER
+        function switchCalcTab(tab) {
+            activeCalcTab = tab;
+            
+            const btnProvider = document.getElementById('tab-btn-provider');
+            const btnCity = document.getElementById('tab-btn-city');
+            const fieldsProvider = document.getElementById('calc-provider-fields');
+            const fieldsCity = document.getElementById('calc-city-fields');
+            const outProvider = document.getElementById('output-provider');
+            const outCity = document.getElementById('output-city');
+
+            if (tab === 'provider') {
+                btnProvider.classList.add('bg-brand-500', 'text-white');
+                btnProvider.classList.remove('text-slate-400');
+                btnCity.classList.add('text-slate-400');
+                btnCity.classList.remove('bg-brand-500', 'text-white');
+                
+                fieldsProvider.classList.remove('hidden');
+                fieldsCity.classList.add('hidden');
+                outProvider.classList.remove('hidden');
+                outCity.classList.add('hidden');
+                calculateProvider();
+            } else {
+                btnCity.classList.add('bg-brand-500', 'text-white');
+                btnCity.classList.remove('text-slate-400');
+                btnProvider.classList.add('text-slate-400');
+                btnProvider.classList.remove('bg-brand-500', 'text-white');
+
+                fieldsProvider.classList.add('hidden');
+                fieldsCity.classList.remove('hidden');
+                outProvider.classList.add('hidden');
+                outCity.classList.remove('hidden');
+                calculateCity();
+            }
+        }
+
+        function calculateProvider() {
+            const hours = parseInt(document.getElementById('provider-slider-hours').value);
+            const pay = parseInt(document.getElementById('provider-slider-pay').value);
+
+            document.getElementById('provider-val-hours').innerText = hours + " hours";
+            document.getElementById('provider-val-pay').innerText = "$" + pay;
+
+            // Assume each task takes avg of 2.5 hours
+            const tasksPerWeek = hours / 2.5;
+            const weeklyEarnings = Math.round(tasksPerWeek * pay);
+            const monthlyEarnings = Math.round(weeklyEarnings * 4.33);
+            const annualEarnings = Math.round(weeklyEarnings * 52);
+
+            document.getElementById('provider-total-monthly').innerText = "$" + monthlyEarnings.toLocaleString();
+            document.getElementById('provider-total-weekly').innerText = "$" + weeklyEarnings.toLocaleString();
+            document.getElementById('provider-total-annual').innerText = "$" + annualEarnings.toLocaleString();
+        }
+
+        function calculateCity() {
+            const contractor = parseInt(document.getElementById('city-slider-contractor').value);
+            const oddjobs = parseInt(document.getElementById('city-slider-oddjobs').value);
+            const tasks = parseInt(document.getElementById('city-slider-tasks').value);
+
+            document.getElementById('city-val-contractor').innerText = "$" + contractor;
+            document.getElementById('city-val-oddjobs').innerText = "$" + oddjobs;
+            document.getElementById('city-val-tasks').innerText = tasks + " jobs";
+
+            // Saved amount per job = contractor cost - oddjobs cost
+            const savingsPerJob = contractor - oddjobs;
+            const monthlySavings = savingsPerJob * tasks;
+            const annualSavings = monthlySavings * 12;
+
+            document.getElementById('city-total-monthly').innerText = "$" + monthlySavings.toLocaleString();
+            document.getElementById('city-total-annual').innerText = "$" + annualSavings.toLocaleString();
+        }
+
+        // Initialize calculator with defaults
+        calculateProvider();
+
+        // 4. TASK BOARD BIDDING SIMULATION CONTROLLER
+        function simulateTaskBidding(taskName, taskReward) {
+            currentModalTask.title = taskName;
+            currentModalTask.reward = taskReward;
+
+            document.getElementById('modal-task-title').innerText = taskName;
+            document.getElementById('modal-task-reward').innerText = "$" + taskReward.toFixed(2);
+            
+            // Open modal
+            const modal = document.getElementById('proof-modal');
+            modal.classList.remove('hidden');
+
+            // Reset modal inner state
+            document.getElementById('modal-upload-idle').classList.remove('hidden');
+            document.getElementById('modal-upload-complete').classList.add('hidden');
+            
+            const submitBtn = document.getElementById('modal-submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.className = "w-full py-3.5 rounded-xl font-bold bg-slate-800 text-slate-600 cursor-not-allowed transition-all duration-200 text-sm";
+            submitBtn.innerText = "Upload Photo Evidence First";
+        }
+
+        function triggerModalUpload() {
+            document.getElementById('modal-file-input').click();
+        }
+
+        function processModalFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const idle = document.getElementById('modal-upload-idle');
+            const complete = document.getElementById('modal-upload-complete');
+            const mHash = document.getElementById('m-hash');
+            const mGps = document.getElementById('m-gps');
+
+            const hash = generateFakeSha256(file.name + file.size + "modal");
+            mHash.innerText = hash.substring(0, 32) + "...";
+            mGps.innerText = "39.78" + Math.floor(Math.random() * 90) + "° N, -89.65" + Math.floor(Math.random() * 90) + "° W (Sealed Proof)";
+
+            idle.classList.add('hidden');
+            complete.classList.remove('hidden');
+
+            // Enable submit
+            const submitBtn = document.getElementById('modal-submit-btn');
+            submitBtn.disabled = false;
+            submitBtn.className = "w-full py-3.5 rounded-xl font-bold bg-emerald-500 hover:bg-emerald-600 text-brand-950 transition-all duration-200 text-sm cursor-pointer";
+            submitBtn.innerText = "Seal & Request 24h Payout";
+        }
+
+        function submitModalWorkProof() {
+            const submitBtn = document.getElementById('modal-submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.className = "w-full py-3.5 rounded-xl font-bold bg-slate-800 text-emerald-400 transition-all duration-200 text-sm cursor-not-allowed";
+            submitBtn.innerText = "Sealing Cryptographic Packet...";
+
+            setTimeout(() => {
+                alert(`Success! Work proof for "${currentModalTask.title}" has been sealed with SHA-256 and sent to Municipal Auditors. Expect payout verification within 24 hours.`);
+                closeProofModal();
+            }, 1200);
+        }
+
+        function closeProofModal() {
+            document.getElementById('proof-modal').classList.add('hidden');
+            document.getElementById('modal-file-input').value = '';
+        }
+
+        // 5. LOGIN / REGISTER TAB SYSTEM
+        function switchAuthTab(tab) {
+            const btnLogin = document.getElementById('auth-btn-login');
+            const btnRegister = document.getElementById('auth-btn-register');
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const roleSelector = document.getElementById('role-selector-container');
+            const title = document.getElementById('auth-title');
+            const subtitle = document.getElementById('auth-subtitle');
+            const alertBox = document.getElementById('auth-alert');
+
+            alertBox.classList.add('hidden');
+
+            if (tab === 'login') {
+                btnLogin.classList.add('bg-brand-500', 'text-white');
+                btnLogin.classList.remove('text-slate-400');
+                btnRegister.classList.add('text-slate-400');
+                btnRegister.classList.remove('bg-brand-500', 'text-white');
+
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                roleSelector.classList.add('hidden');
+
+                title.innerText = "Welcome to the OddJobs Portal";
+                subtitle.innerText = "Log in to post tasks, bid, or upload your verification reports.";
+            } else {
+                btnRegister.classList.add('bg-brand-500', 'text-white');
+                btnRegister.classList.remove('text-slate-400');
+                btnLogin.classList.add('text-slate-400');
+                btnLogin.classList.remove('bg-brand-500', 'text-white');
+
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                roleSelector.classList.remove('hidden');
+
+                title.innerText = "Create Your Account";
+                subtitle.innerText = "Join the matching system as a local provider or city administrator.";
+            }
+        }
+
+        function selectRegisterRole(role) {
+            activeRegisterRole = role;
+            const btnProvider = document.getElementById('role-btn-provider');
+            const btnCity = document.getElementById('role-btn-city');
+
+            if (role === 'provider') {
+                btnProvider.className = "p-4 rounded-xl bg-slate-950 border border-brand-500 text-center cursor-pointer hover:bg-slate-900 transition-all duration-150";
+                btnProvider.querySelector('i').className = "fas fa-truck-pickup text-xl text-emerald-400 mb-2";
+                btnProvider.querySelector('.text-xs').className = "text-xs font-bold text-white";
+
+                btnCity.className = "p-4 rounded-xl bg-slate-950 border border-slate-800 text-center cursor-pointer hover:bg-slate-900 transition-all duration-150";
+                btnCity.querySelector('i').className = "fas fa-city text-xl text-slate-600 mb-2";
+                btnCity.querySelector('.text-xs').className = "text-xs font-bold text-slate-500";
+            } else {
+                btnCity.className = "p-4 rounded-xl bg-slate-950 border border-brand-500 text-center cursor-pointer hover:bg-slate-900 transition-all duration-150";
+                btnCity.querySelector('i').className = "fas fa-city text-xl text-brand-400 mb-2";
+                btnCity.querySelector('.text-xs').className = "text-xs font-bold text-white";
+
+                btnProvider.className = "p-4 rounded-xl bg-slate-950 border border-slate-800 text-center cursor-pointer hover:bg-slate-900 transition-all duration-150";
+                btnProvider.querySelector('i').className = "fas fa-truck-pickup text-xl text-slate-600 mb-2";
+                btnProvider.querySelector('.text-xs').className = "text-xs font-bold text-slate-500";
+            }
+        }
+
+        function openRegistrationWithRole(role) {
+            scrollToSection('auth-section');
+            switchAuthTab('register');
+            selectRegisterRole(role);
+        }
+
+        // Mock Submission Handler
+        function handleAuthSubmit(event, action) {
+            event.preventDefault();
+            const alertBox = document.getElementById('auth-alert');
+            alertBox.classList.remove('hidden');
+            
+            if (action === 'login') {
+                const email = document.getElementById('login-email').value;
+                alertBox.className = "mt-6 p-4 rounded-xl text-center text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30";
+                alertBox.innerHTML = `<i class="fas fa-check-circle mr-1.5"></i> Success! Logged in as ${email}. (Server logic bypassed)`;
+            } else {
+                const name = document.getElementById('reg-fullname').value;
+                const roleText = activeRegisterRole === 'provider' ? 'Local Provider' : 'City Official';
+                alertBox.className = "mt-6 p-4 rounded-xl text-center text-xs font-semibold bg-brand-500/20 text-brand-300 border border-brand-500/30";
+                alertBox.innerHTML = `<i class="fas fa-info-circle mr-1.5"></i> Registration request received for ${name} as a ${roleText}. KYC onboarding triggered.`;
+            }
+        }
+    </script>
+</body>
+</html>
